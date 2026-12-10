@@ -11,7 +11,7 @@ const packActive = id => hasSkin() && packOf(ST.crew) === id;
 
 /* ---------- Loja como na produção (Figma Loja › 7 · LJ01–LJ03): pacotes a R$ 9,90, só as famílias da página Skins ---------- */
 const PACK_PRICE = 9.9;
-const FREE_PACK = 'coringa'; // pacote grátis (já é seu e vem ativo)
+const FREE_PACK = 'coringa'; // pacote da casa: já é seu, vem ativo e na Mística (pedido de 10/dez)
 const LOJA_HERO = 'portaria'; // card do topo
 const LOJA_GRID = ['coringa', 'magia', 'professor', 'assalto', 'live', 'feira', 'navalha', 'varzea', 'oficina', 'posto', 'fliper', 'grau', 'palpite', 'laje'];
 const inLoja = id => id === LOJA_HERO || LOJA_GRID.includes(id);

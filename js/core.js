@@ -97,7 +97,7 @@ const PEOPLE = [['dutra77', 'comandante', 'ele'], ['amanda.s', 'engenheiro', 'el
 const ST = {
   onboarded: false, nick: 'betinh4', phone: '', saldo: 1250, bonus: 35,
   game: 'truco', variant: 'Mineiro', trucoMode: '2x2', stake: 1,
-  crew: 'coringa', g: 'ele', owned: {nobru: false, magia: false, reis: false, estelar: false, laje: false, portaria: false, live: false, feira: false, navalha: false, varzea: false, oficina: false, posto: false, fliper: false, grau: false, palpite: false, assalto: false, professor: false, coringa: true}, pack: 'coringa', cls: {coringa: 0}, wear: {coringa: 0},
+  crew: 'coringa', g: 'ele', owned: {nobru: false, magia: false, reis: false, estelar: false, laje: false, portaria: false, live: false, feira: false, navalha: false, varzea: false, oficina: false, posto: false, fliper: false, grau: false, palpite: false, assalto: false, professor: false, coringa: true}, pack: 'coringa', cls: {coringa: 2}, wear: {coringa: 2},
   mesaChoice: 'coringa', mesaPaulista: 'azul', mesaPicked: false, deck: 'coringa', mic: false,
   fid: {ready: 12, week: 0}, // Bônus Fidelidade: o que está pronto pra resgatar e o que está juntando nesta semana (5% da taxa das mesas, limite R$ 50)
   unread: 2, reward: null, rewardsWon: 18, tourney: null, tPrev: null, training: false, room: null,
