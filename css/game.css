@@ -146,7 +146,7 @@
 .board{position:absolute;left:50%;top:0;width:375px;height:649px;transform-origin:top center}
 .board .mesa{position:absolute;inset:0;background-size:cover;background-position:center}
 #scr-game .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:72px}
-#scr-game .seat .bubble{position:absolute;top:-10px;left:50%;transform:translate(-50%,-100%) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);font:700 16px/1.1 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;padding:8px 12px;border-radius:12px;background:#fff;color:#0f0128;white-space:nowrap;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none}
+#scr-game .seat .bubble{position:absolute;top:-10px;left:50%;transform:translate(-50%,-100%) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);font:700 16px/1.1 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;padding:8px 12px;border-radius:12px;background:#fff;color:#100619;white-space:nowrap;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none}
 #scr-game .seat .bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:6px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
 #scr-game .seat .bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
 #scr-game .seat .bubble.ok{background:var(--sys-success)}
@@ -181,7 +181,7 @@
 .spring{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--rc,var(--game-truco));pointer-events:none;animation:ringIn .32s .1s cubic-bezier(.3,1.5,.5,1) both}
 .spring.pos{--rc:var(--sys-success)} .spring.neg{--rc:#9ea2a4;animation:fade .2s .1s both}
 @keyframes ringIn{from{opacity:0;transform:scale(.7)}}
-.spb{position:absolute;display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:16px;background:#fff;color:#0f0128;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);transform-origin:var(--o,50% 100%);animation:spbIn .3s .15s cubic-bezier(.3,1.5,.5,1) both}
+.spb{position:absolute;display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:16px;background:#fff;color:#100619;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);transform-origin:var(--o,50% 100%);animation:spbIn .3s .15s cubic-bezier(.3,1.5,.5,1) both}
 .spb::after,.cbub::after{content:"";position:absolute;background:inherit}
 .spb.tr,.cbub.tr{--o:100% 50%} .spb.tl,.cbub.tl{--o:0 50%} .spb.tb,.cbub.tb{--o:50% 100%}
 .spb.tr::after,.cbub.tr::after{right:-7px;top:calc(50% - 8px);width:8px;height:16px;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -191,7 +191,7 @@
 .spb b i{display:inline-block;font-style:normal}
 .spb small{font:600 12px/1.2 var(--f-ui);color:var(--game-truco);animation:fade .2s .75s both}
 .spb.pos{background:var(--sys-success)} .spb.neg{background:#9ea2a4}
-.spb.pos small,.spb.neg small{color:#0f0128}
+.spb.pos small,.spb.neg small{color:#100619}
 @keyframes spbIn{from{opacity:0;transform:scale(.6)}}
 /* chamada: letras sobem e crescem uma a uma, depois o balão dá um soco */
 .spb.chamada{animation:spbIn .3s .15s cubic-bezier(.3,1.5,.5,1) both,punch .25s .85s ease-in-out}
@@ -218,7 +218,7 @@
 #hud .pts b.bump.us{animation-duration:.5s} #hud .pts b.bump.them{animation:bumpT .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bumpT{from{transform:scale(1.5)}}
 /* tirinha do placar (DS score-ticker): a linha de baixo do HUD vira um letreiro que corre */
-.hudtick{position:absolute;left:8px;right:8px;height:32px;z-index:30;display:flex;align-items:center;overflow:hidden;border-radius:12px;background:#fff;color:#0f0128;pointer-events:none;animation:hudtickIn .3s cubic-bezier(.3,1.4,.5,1) both;transition:opacity .22s}
+.hudtick{position:absolute;left:8px;right:8px;height:32px;z-index:30;display:flex;align-items:center;overflow:hidden;border-radius:12px;background:#fff;color:#100619;pointer-events:none;animation:hudtickIn .3s cubic-bezier(.3,1.4,.5,1) both;transition:opacity .22s}
 .hudtick.pos{background:var(--sys-success)} .hudtick.neg{background:#9ea2a4}
 .hudtick.out{opacity:0}
 .hudtick .run{display:flex;flex:none;white-space:nowrap;animation:hudtickRun 4.5s linear infinite}
@@ -228,7 +228,7 @@
 @keyframes hudtickRun{to{transform:translateX(-50%)}}
 @keyframes bumpN{from{transform:scale(1.5);color:var(--text-success)}}
 /* balão de mensagem do chat (DS chat-bubble) */
-.cbub{position:absolute;z-index:60;max-width:200px;padding:8px 12px;border-radius:16px;background:#fff;color:#0f0128;box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none;transform-origin:var(--o,50% 100%);animation:spbIn .26s cubic-bezier(.3,1.5,.5,1) both;transition:opacity .3s}
+.cbub{position:absolute;z-index:60;max-width:200px;padding:8px 12px;border-radius:16px;background:#fff;color:#100619;box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none;transform-origin:var(--o,50% 100%);animation:spbIn .26s cubic-bezier(.3,1.5,.5,1) both;transition:opacity .3s}
 .cbub.out{opacity:0}
 .cbub em{display:block;font:500 10px/1.2 var(--f-ui);font-style:normal;opacity:.64}
 .cbub span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 12px/1.4 var(--f-ui);overflow-wrap:anywhere}
@@ -405,7 +405,7 @@
 .call.fam .cf-body{position:absolute;inset:0;z-index:2;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
 .call.fam .cf-plate,.call.fam .cf-plate2,.call.fam .cf-win{position:absolute;-webkit-clip-path:var(--clip);clip-path:var(--clip)}
 .call.fam .cf-plate{inset:0;background:var(--fc)}
-.call.fam .cf-plate2{inset:var(--b1,7px);background:#0f0128}
+.call.fam .cf-plate2{inset:var(--b1,7px);background:#100619}
 .call.fam .cf-win{inset:var(--b2,12px);background:#1a1f27;overflow:hidden;-webkit-clip-path:var(--clipw,var(--clip));clip-path:var(--clipw,var(--clip))}
 .call.fam .cf-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
 .call.fam .cf-win img.empty{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;transition:filter .6s}
@@ -507,7 +507,7 @@
 .cf-fliper{--clip:polygon(8% 0,92% 0,92% 4%,96% 4%,96% 8%,100% 8%,100% 92%,96% 92%,96% 96%,92% 96%,92% 100%,8% 100%,8% 96%,4% 96%,4% 92%,0 92%,0 8%,4% 8%,4% 4%,8% 4%);--b1:8px;--b2:14px;--w:248px;--h:248px}
 .call.fam .cf-fliper .cf-body.in{animation:cfPixIn .5s .15s steps(5) backwards}
 @keyframes cfPixIn{from{transform:scale(.1)}}
-.call.fam .cf-p1{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:3;font:800 12px/1 var(--f-display);color:#0f0128;background:#3df2ff;padding:6px 10px;letter-spacing:.1em;white-space:nowrap}
+.call.fam .cf-p1{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:3;font:800 12px/1 var(--f-display);color:#100619;background:#3df2ff;padding:6px 10px;letter-spacing:.1em;white-space:nowrap}
 .call.fam .cf-fliper .cf-fxb i{left:var(--x);bottom:10%;width:var(--z);height:var(--z);background:var(--c);--o:1;--s0:1;--s1:1;animation:cfRise calc(2s * var(--spd,1)) var(--dl) steps(8) infinite backwards}
 /* 11 · Turma do Grau · velocímetro com o ponteiro no máximo + linhas de velocidade */
 .cf-grau{--clip:circle(50% at 50% 50%);--b1:28px;--b2:34px;--w:262px;--h:262px}

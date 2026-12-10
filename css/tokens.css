@@ -2,17 +2,17 @@
 :root{
   color-scheme: dark;
   /* background */
-  --bg-default:#0f0128; --bg-subtle:#1b0c38; --bg-strong:#270e51; --bg-raised:#2f155c; --bg-inset:#010101; --bg-highlight:#ffffff14; --bg-chrome:#1b0c38; --bg-divider:#2f155c; --bg-band:#00000052;
-  --bga-default-50:#0f012880; --bga-default-75:#0f0128bf; --bga-subtle-50:#1b0c3880; --bga-subtle-75:#1b0c38bf;
-  --bga-strong-25:#270e5140; --bga-strong-50:#270e5180; --bga-strong-75:#270e51bf;
+  --bg-default:#100619; --bg-subtle:#1d1228; --bg-strong:#2a1939; --bg-raised:#322042; --bg-inset:#010101; --bg-highlight:#ffffff14; --bg-chrome:#1d1228; --bg-divider:#322042; --bg-band:#00000052;
+  --bga-default-50:#10061980; --bga-default-75:#100619bf; --bga-subtle-50:#1d122880; --bga-subtle-75:#1d1228bf;
+  --bga-strong-25:#2a193940; --bga-strong-50:#2a193980; --bga-strong-75:#2a1939bf;
   --bga-secondary-16:#30daab29; --bga-secondary-32:#30daab52; --bga-accent-12:#ffc8411f;
   /* border */
-  --border-muted:#ffffff14; --border-default:#270e51; --border-strong:#3f286f; --border-focus:#4cedbc;
+  --border-muted:#ffffff14; --border-default:#2a1939; --border-strong:#423054; --border-focus:#4cedbc;
   --border-hl-top:#ffffff29; --border-gold-top:#affbdee5; --border-gold-bottom:#4cedbc5c;
   /* text */
-  --text-default:#efe8ff; --text-muted:#b7a5f7; --text-link:#30daab; --text-subtle:#65519c; --text-disabled:#4c377f;
+  --text-default:#f3e9ff; --text-muted:#bea9d4; --text-link:#30daab; --text-subtle:#6a577d; --text-disabled:#503d62;
   --text-brand:#30daab; --text-success:#52de7e; --text-error:#ff6b6e; --text-prize:#ffc841;
-  --text-on-color:#ffffff; --text-on-color-muted:#ffffffd9; --text-on-color-subtle:#ffffffb2; --text-on-light:#0f0128;
+  --text-on-color:#ffffff; --text-on-color-muted:#ffffffd9; --text-on-color-subtle:#ffffffb2; --text-on-light:#100619;
   /* system */
   --sys-info:#59f7c6; --sys-success:#2cc160; --sys-success-strong:#8cf0a9; --sys-warning:#ffbe2e; --sys-error:#ef4452;
   --sysa-success-25:#2cc16040; --sysa-error-25:#ef445240; --sysa-info-25:#3b74f540;
@@ -22,12 +22,12 @@
   --shadow-faint:#0000001f; --shadow-subtle:#0000003d; --shadow:#00000066; --shadow-strong:#00000080;
   --glow-info:#4cedbc52; --glow-accent:#ffbe2e52; --glow-success:#52de7ea3; --glow-gold:#30daab52; --glow-blue:#30daab; --glow-red:#ff6b6e;
   /* surfaces */
-  --surface-card-top:#1b0c38; --surface-card-bottom:#0f0128; --surface-elevated-top:#2f155c; --surface-elevated-bottom:#1b0c38;
+  --surface-card-top:#1d1228; --surface-card-bottom:#100619; --surface-elevated-top:#322042; --surface-elevated-bottom:#1d1228;
   /* buttons */
   --btn-primary-top:#4cedbc; --btn-primary-bg:#008561; --btn-secondary-border:#59f7c6;
-  --btn-disabled-top:#2f155c; --btn-disabled-bg:#2f155c; --btn-disabled-text:#4c377f;
+  --btn-disabled-top:#322042; --btn-disabled-bg:#322042; --btn-disabled-text:#503d62;
   /* tabs */
-  --tab-default-text:#b7a5f7; --tab-container:#270e51; --input-border:#270e51;
+  --tab-default-text:#bea9d4; --tab-container:#2a1939; --input-border:#2a1939;
   --tab-padrao:#4cedbc; --tab-padrao-tint:#4cedbc3d; --tab-rosa:#e93d82; --tab-rosa-tint:#e93d823d;
   /* games */
   --game-truco:#e5484d; --game-paulista:#3b74f5; --game-cacheta:#8752f2; --game-tranca:#2cc160; --game-buraco:#1f9a4a;
@@ -41,7 +41,7 @@
   /* stake / table */
   --stake-padrao-top:#005b40; --stake-padrao-bottom:#002e20; --stake-iniciante-top:#1f9a4a; --stake-iniciante-bottom:#1f502c;
   --table-card-top:#1f5a4a; --table-card-bottom:#0f2e2a; --table-stake:#ffc841;
-  --plus-bg:#52de7e; --plus-icon:#0f0128;
+  --plus-bg:#52de7e; --plus-icon:#100619;
   --btn-success-top:#52de7e; --btn-success-bg:#1f9a4a; /* DS button-glass ☰ Type=Success (Comprar) */
   /* cards */
   --card-face:#ffffff; --card-border:#9ea2a4; --suit-red:#c72c3d; --suit-black:#141922; --back-top:#006e50; --back-bottom:#003e29;
@@ -52,7 +52,7 @@
   --f-ui:"Inter", system-ui, -apple-system, sans-serif;
   --f-call:"Industry", "Sora", sans-serif;
   /* marca · Coringa Games (sobrescreve) */
-  --back-top:#59f7c6; --back-bottom:#1b0c38; --btn-primary-text:#0f0128; --btn-primary-bg:#30daab;
+  --back-top:#59f7c6; --back-bottom:#1d1228; --btn-primary-text:#100619; --btn-primary-bg:#30daab;
 }
 /* estilos de texto do DS */
 .t-d3xl{font:700 64px/1.2 var(--f-display);letter-spacing:-.02em}
