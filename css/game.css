@@ -603,6 +603,55 @@
 .card.back.dk-professor{background:url(../assets/deck/professor.svg) center/100% 100% no-repeat}
 .card.back.dk-professor .logo,.card.back.dk-professor::before{display:none}
 
+/* Família Coringa (Skins · 17 · chamada local): carta coringa GIGANTE 248×344 que cai girando e vira mostrando o personagem · --cm = menta, vermelho no CORRERAM e na DERROTA */
+@property --cm{syntax:'<color>';inherits:true;initial-value:#59f7c6}
+.cf-coringa{--b2:0px;--w:288px;--h:348px;--cm:#59f7c6;--jd:1s;--jl:.12s;color:var(--cm);transition:--cm .5s}
+.call.fam .cf-coringa .cf-body{inset:2px 20px;filter:none}
+.call.fam .cf-coringa .cf-plate{border-radius:20px;background:#1a0838;box-shadow:0 0 32px rgba(0,0,0,.5),0 0 24px color-mix(in srgb,var(--cm) 75%,transparent),0 0 56px color-mix(in srgb,var(--cm) 35%,transparent)}
+.call.fam .cf-coringa .cf-plate2{display:none}
+.call.fam .cf-coringa .cf-win{border-radius:20px;background:#1a0838;isolation:isolate}
+.call.fam .cf-coringa .cf-win::after{content:"";position:absolute;inset:0;background:#ff2440;mix-blend-mode:color;opacity:0;transition:opacity .5s}
+.call.fam .cf-coringa .cf-gl{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--cm);pointer-events:none}
+.call.fam .cf-coringa .cf-gl i{position:absolute;display:block}
+.call.fam .cf-coringa .cf-gl .vu{inset:0;background:linear-gradient(180deg,transparent 62%,rgba(18,5,42,.85))}
+.call.fam .cf-coringa .cf-gl .mi{inset:8px;border-radius:14px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cm) 55%,transparent)}
+.call.fam .cf-coringa .cf-gl .br{left:-120px;top:-80px;width:56px;height:520px;transform:rotate(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:corSweep 3.4s calc(var(--jl) + var(--jd)) ease-in-out infinite backwards}
+@keyframes corSweep{0%{left:-120px}38%,100%{left:330px}}
+.call.fam .cf-coringa .cx{position:absolute;left:14px;top:14px;width:32px;height:32px;color:var(--cm);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cm) 90%,transparent))}
+.call.fam .cf-coringa .cx.b{left:auto;top:auto;right:14px;bottom:14px;transform:rotate(180deg)}
+.call.fam .cf-coringa .cx svg,.call.fam .cf-coringa .cc svg{display:block;width:100%;height:100%}
+/* verso da carta (o mesmo do baralho da família) enquanto ela cai · vira no meio do giro */
+.call.fam .cf-coringa .cf-back{position:absolute;inset:0;z-index:3;border-radius:20px;background:url(../assets/deck/coringa.svg) center/100% 100% no-repeat;box-shadow:inset 0 0 0 3px var(--cm);transform:scaleX(-1);opacity:0;pointer-events:none}
+.call.fam .cf-coringa .cf-body.in{animation:corFall var(--jd) var(--jl) backwards}
+.call.fam .cf-coringa .cf-body.in .cf-back{animation:corBack var(--jd) var(--jl) backwards}
+@keyframes corFall{
+  0%{transform:perspective(1000px) translate(-30px,-560px) rotate(-300deg) rotateY(180deg) scale(.6);animation-timing-function:cubic-bezier(.35,.1,.45,1)}
+  58%{transform:perspective(1000px) translate(0,10px) rotate(4deg) rotateY(180deg) scale(1);animation-timing-function:cubic-bezier(.5,0,1,1)}
+  72%{transform:perspective(1000px) translate(0,-14px) rotate(0deg) rotateY(90deg) scale(1.06);animation-timing-function:cubic-bezier(0,0,.5,1)}
+  86%{transform:perspective(1000px) translate(0,-4px) rotateY(-10deg) scale(1.02)}
+  100%{transform:perspective(1000px) rotateY(0deg)}}
+@keyframes corBack{0%,71.9%{opacity:1}72%,100%{opacity:0}}
+/* resposta (ACEITARAM / CORRERAM): a carta já está na mesa, só aparece */
+.call.fam.ans:not(.acc):not(.run) .cf-coringa .cf-body.in{animation:cfPopIn .35s .05s cubic-bezier(.2,1.4,.4,1) backwards}
+.call.fam.ans .cf-coringa .cf-back{display:none}
+.call.res.der .cf-coringa{--jd:.5s;--jl:.05s}
+/* cartinhas com losango em volta, losangos piscando e faíscas embaixo · entram quando a carta pousa e ficam flutuando */
+.call.fam .cf-coringa .cc{left:var(--x);top:var(--y);width:24px;height:34px;transform:rotate(var(--r));color:var(--cm);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cm) 70%,transparent));animation:corPop .4s var(--dl) cubic-bezier(.2,1.5,.4,1) backwards,corBob 2.6s calc(var(--dl) + .4s) ease-in-out infinite alternate}
+.call.fam .cf-coringa .cc.big{width:34px;height:48px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cm) 80%,transparent))}
+@keyframes corPop{from{transform:rotate(var(--r)) scale(0);opacity:0}}
+@keyframes corBob{to{transform:rotate(calc(var(--r) + 6deg)) translateY(-6px)}}
+.call.fam .cf-coringa .lz{left:var(--x);top:var(--y);width:calc(var(--z) * .72);height:calc(var(--z) * .72);background:var(--cm);box-shadow:0 0 6px var(--cm);transform:scaleY(1.4) rotate(45deg);animation:corTw 1.6s var(--dl) ease-in-out infinite alternate backwards}
+.call.fam .cf-coringa .fa{left:var(--x);top:var(--y);width:var(--z);height:var(--z);border-radius:50%;background:color-mix(in srgb,var(--cm) 45%,#fff);box-shadow:0 0 8px var(--cm),0 0 2px var(--cm);animation:corTw 1.1s var(--dl) ease-in-out infinite alternate backwards}
+@keyframes corTw{from{opacity:.3}to{opacity:1}}
+/* CORRERAM e DERROTA: a menta vira vermelho (carta, cartinhas, carinhas e o fundo), sem apagar */
+.call.fam.run .cf-coringa{--cm:#ff3b4a}
+.call.fam.run .cf-shape.cf-coringa{filter:none}
+.call.fam.run .cf-coringa .cf-win::after{opacity:.92}
+.call.fam .cf-shape.cf-coringa.dead .cf-fxb,.call.fam .cf-shape.cf-coringa.dead .cf-fxf{opacity:1}
+.call.fam.run:has(.cf-coringa) .cveil::before{background:radial-gradient(120% 64% at 50% 34%,#5c0d1c 0%,#2a0610 52%,#0a0204 100%);filter:none}
+.card.back.dk-coringa{background:url(../assets/deck/coringa.svg) center/100% 100% no-repeat}
+.card.back.dk-coringa .logo,.card.back.dk-coringa::before{display:none}
+
 /* Coringa Games: logo da marca no centro do pano de todas as mesas */
 .board .mesa::after{content:"";position:absolute;left:50%;top:47%;width:132px;height:132px;transform:translate(-50%,-50%);background:url(../assets/ui/logo-mark.svg) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.1;pointer-events:none}
 .board .mesa[style*="mesa/truco-"]::after{top:41%}

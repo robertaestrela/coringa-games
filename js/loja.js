@@ -11,9 +11,9 @@ const packActive = id => hasSkin() && packOf(ST.crew) === id;
 
 /* ---------- Loja como na produção (Figma Loja › 7 · LJ01–LJ03): pacotes a R$ 9,90, só as famílias da página Skins ---------- */
 const PACK_PRICE = 9.9;
-const FREE_PACK = 'magia'; // pacote grátis (já é seu e vem ativo)
+const FREE_PACK = 'coringa'; // pacote grátis (já é seu e vem ativo)
 const LOJA_HERO = 'portaria'; // card do topo
-const LOJA_GRID = ['magia', 'professor', 'assalto', 'live', 'feira', 'navalha', 'varzea', 'oficina', 'posto', 'fliper', 'grau', 'palpite', 'laje'];
+const LOJA_GRID = ['coringa', 'magia', 'professor', 'assalto', 'live', 'feira', 'navalha', 'varzea', 'oficina', 'posto', 'fliper', 'grau', 'palpite', 'laje'];
 const inLoja = id => id === LOJA_HERO || LOJA_GRID.includes(id);
 const packPrice = id => id === FREE_PACK ? 0 : PACK_PRICE;
 /* promoção (Figma Loja › 8 · tags do DS ☰ Type=Super promoção / Promoção): o destaque vira o card especial (−x%, contador, preço riscado)
@@ -71,6 +71,8 @@ const ovSub = (id, l) => {
 };
 // destaques da Loja em carrossel (rola para o lado, estilo Netflix) · lvl abre a família direto naquela classe · art = arte própria do banner (assets/art)
 const LOJA_CAR = [
+  {id: 'coringa', tag: 'Família da casa', cap: 'Coringa e Tainá · sempre com uma carta na manga', art: 'car-coringa'},
+  {id: 'coringa', lvl: 2, tag: 'Mística', cap: 'Coringa e Tainá com o poder das cartas'},
   {id: 'professor', tag: 'Nova família', cap: 'O Professor e A Professora · prancheta e apito', art: 'car-professor'},
   {id: 'assalto', tag: 'Nova família', cap: 'Jeff e Lúcia · com a Lendária', art: 'car-assalto'},
   {id: 'portaria', tag: 'Em destaque'},

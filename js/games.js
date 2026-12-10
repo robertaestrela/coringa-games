@@ -12,7 +12,7 @@ function syncNick() {
   PK_PEOPLE[0] = [ST.nick, null, null]; PK_PEOPLE[1] = [OPP.n, OPP.c, OPP.g];
 }
 // mesas: Truco usa o tampo quadrado (truco-*); os outros jogos usam a cápsula da cor do jogo ou a skin especial escolhida
-const SPECIAL_MESAS = ['bar', 'reis', 'gamer', 'laje', 'live', 'portaria', 'assalto', 'professor'];
+const SPECIAL_MESAS = ['bar', 'reis', 'gamer', 'laje', 'live', 'portaria', 'assalto', 'professor', 'coringa'];
 const capsuleMesa = def => SPECIAL_MESAS.includes(ST.mesaChoice) ? ST.mesaChoice : def;
 // Truco: abre sempre na mesa do bar até a pessoa escolher outra mesa em Personalizar
 const trucoMesa = paulista => ST.mesaPicked ? (paulista ? ST.mesaPaulista || 'azul' : ST.mesaChoice || 'vermelha') : 'bar';
@@ -374,7 +374,7 @@ async function animatePlay(p, card, i) {
 /* ---------- ENERGIA DA CARTA (página Skins · 6 · Energia da carta) ---------- */
 // quem joga com skin de família: quando a carta bate na mesa, 1 s de energia na cor da família (clarão no formato da carta, onda e partículas do tema)
 // cada família é um SVG animado leve em js/energia/<família>.js, carregado só quando ela está na mesa (funciona também abrindo o zip direto do computador)
-const ENERGIA_FAM = ['bar', 'laje', 'live', 'portaria', 'feira', 'navalha', 'varzea', 'oficina', 'posto', 'fliper', 'grau', 'palpite', 'mestres', 'assalto', 'professor', 'natal'];
+const ENERGIA_FAM = ['bar', 'laje', 'live', 'portaria', 'feira', 'navalha', 'varzea', 'oficina', 'posto', 'fliper', 'grau', 'palpite', 'mestres', 'assalto', 'professor', 'coringa', 'natal'];
 // Temporada de Natal (Pack Natal · 7 · Energia da carta · Natal): de 1/dez a 6/jan, as famílias do pacote de Natal tocam a energia de Natal no lugar da sua (?natal=1 liga e ?natal=0 desliga, para testar)
 const NATAL_FAM = ['bar', 'laje', 'live', 'navalha', 'assalto', 'reis', 'mestres'];
 const NATAL_ON = (() => { const q = new URLSearchParams(location.search).get('natal'); if (q != null) return q !== '0'; const d = new Date(); return d >= new Date(d.getFullYear(), 11, 1) || d < new Date(d.getFullYear(), 0, 7); })();
@@ -433,7 +433,7 @@ const letters = w => [...(typeof window.i18n === 'function' ? window.i18n(w) : w
 const CALL_FAM = {
   bar: ['bar', '#C6E33B'], laje: ['laje', '#FF7F50', 'fall'], live: ['live', '#B45CFF'], portaria: ['portaria', '#3DDC84', 'off'],
   feira: ['feira', '#FFA62B'], navalha: ['navalha', '#FF4FB0'], varzea: ['varzea', '#5BE37D'], oficina: ['oficina', '#3DB8FF'],
-  posto: ['posto', '#FF3B4A', 'off'], fliper: ['fliper', '#A45CFF', 'off'], grau: ['grau', '#4FA3FF'], palpite: ['palpite', '#F2B233'], mestres: ['mestres', '#2EE6E6'], assalto: ['assalto', '#FF4FA3'], professor: ['professor', '#7CFF2E']};
+  posto: ['posto', '#FF3B4A', 'off'], fliper: ['fliper', '#A45CFF', 'off'], grau: ['grau', '#4FA3FF'], palpite: ['palpite', '#F2B233'], mestres: ['mestres', '#2EE6E6'], assalto: ['assalto', '#FF4FA3'], professor: ['professor', '#7CFF2E'], coringa: ['coringa', '#59F7C6']};
 // cor de um personagem em hex (crewColor devolve var(--crew-x))
 function crewHex(c, g) { const v = crewColor(c, g), m = /var\((--[^)]+)\)/.exec(v), s = (m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]) : v).trim(); return /^#[0-9a-f]{6}$/i.test(s) ? s : '#E5484D'; }
 // mistura a cor com preto (to 0) ou branco (to 255)
@@ -475,6 +475,19 @@ function profDeco() {
     fxf: ball(224, 232, 48, .7, 170, 420) + ball(-38, -36, 28, .55, -100, 300) + [34, 76, 116, 160, 200].map((x, j) => `<i class="puff" style="--x:${x}px;--z:${[22, 28, 24, 28, 22][j]}px;--dx:${Math.round((x - 116) * .55)}px"></i>`).join('')
   };
 }
+// Família Coringa (Skins · 17 · chamada local): a carta coringa GIGANTE cai girando, vira e mostra o personagem · cartinhas com losango em volta, faíscas embaixo
+// CORRERAM e DERROTA: tudo vira vermelho (--cm), como no Figma (12134:40450 · 12134:40518)
+const COR_FACE = '<svg viewBox="0 0 50 50"><circle cx="24.5" cy="24.5" r="23.5" fill="#1a0838" stroke="currentColor" stroke-width="1.5"/><path d="M44.0879 18.6362C45.5574 18.6485 46.1039 19.1582 46.1836 20.7015C47.3426 43.0732 19.0329 55.7582 6.24088 34.641C5.54238 33.4105 4.96412 32.2575 4.89062 30.8412L5.17188 30.5915C6.67587 31.272 9.52263 36.2047 11.4324 38.0097C21.3679 47.3997 38.0919 41.0445 40.4379 27.9297C41.2381 23.4567 39.5701 21.5097 44.0879 18.6362Z" fill="currentColor"/><path d="M24.9198 9.96943C25.7288 9.87943 26.0384 9.78019 26.8136 10.0597C28.0531 11.2797 27.8219 14.6514 27.9396 16.5974C29.3004 15.5494 32.6851 11.0327 34.3449 12.7819C34.7744 13.2319 34.9741 13.8534 34.8876 14.4692C34.6629 16.1224 30.2636 19.2747 28.8479 20.4399C30.6511 25.0569 32.0533 26.8354 35.0768 30.7917C35.1108 31.7137 34.7268 32.0697 34.1888 32.8467C33.7328 32.9929 33.6116 32.9359 33.1369 32.8789C30.1429 30.9167 27.7226 26.2612 26.1834 23.0874C25.1726 24.3937 22.2156 28.9079 20.3891 27.9402C20.1329 25.0829 23.4311 21.7447 25.2336 19.6847C24.3916 17.8564 23.3601 13.5714 23.6291 11.4654C23.7341 10.6444 24.2751 10.4369 24.9198 9.96943Z" fill="currentColor"/><path d="M9.12667 11.6906C9.97517 11.6811 10.6642 11.4581 10.9512 12.4331C11.4497 14.1263 11.5204 16.2693 11.7197 18.0321C12.8922 16.6236 15.2134 12.3416 17.0402 12.4256C23.0534 12.7026 14.3507 20.2136 12.9257 21.6786C13.8999 24.0593 14.7764 25.7596 15.9832 28.0451C16.4344 28.8463 16.5682 29.0308 16.6904 29.9638C16.3399 30.8798 16.2187 31.2391 15.1942 31.2096C13.4359 30.2166 11.6264 26.2076 10.6867 24.3056C9.67392 25.9423 9.36117 26.7358 7.67217 27.6181L6.89292 27.3496C6.36592 25.4416 8.56217 22.8143 9.60492 21.3663C8.69392 18.8468 7.39468 15.3878 7.60018 12.7616C8.12243 11.8968 8.01092 12.1421 9.12667 11.6906Z" fill="currentColor"/><path d="M37.7979 8.62382C38.3621 8.60757 39.4039 9.29083 39.6719 9.75183C40.8359 11.7546 39.2361 12.9201 37.9911 13.7811C36.6399 13.4553 35.8909 11.9138 35.0781 10.6941C35.8439 9.98332 36.9319 9.24657 37.7979 8.62382Z" fill="currentColor"/></svg>';
+const corCard = (x, y, r, big, dl) => `<i class="cc${big ? ' big' : ''}" style="--x:${x}px;--y:${y}px;--r:${r}deg;--dl:${dl}s"><svg viewBox="0 0 24 34"><rect x=".75" y=".75" width="22.5" height="32.5" rx="4" fill="#1a0838" stroke="currentColor" stroke-width="1.5"/><path d="M12 10L16 17L12 24L8 17Z" fill="currentColor"/></svg></i>`;
+function corDeco() {
+  return {
+    fxb: corCard(-34, 70, -24, 0, 1.0) + corCard(286, 48, 20, 0, 1.08) + corCard(-20, 250, 16, 0, 1.16) + corCard(292, 238, -18, 0, 1.24) + corCard(14, 16, 10, 0, 1.12) + corCard(256, 320, -10, 0, 1.2)
+      + [[52, 328, 10], [232, 320, 12], [134, -8, 8]].map(([x, y, z], j) => `<i class="lz" style="--x:${x}px;--y:${y}px;--z:${z}px;--dl:${(1.1 + j * .12).toFixed(2)}s"></i>`).join(''),
+    body: `<div class="cf-back"></div><div class="cf-gl"><i class="vu"></i><i class="mi"></i><i class="br"></i></div><i class="cx a">${COR_FACE}</i><i class="cx b">${COR_FACE}</i>`,
+    fxf: corCard(256, 280, 22, 1, 1.18) + corCard(-14, 32, -16, 1, 1.06)
+      + [[76, 324, 8], [116, 332, 6], [164, 326, 10], [204, 334, 6]].map(([x, y, z], j) => `<i class="fa" style="--x:${x}px;--y:${y}px;--z:${z}px;--dl:${(1.05 + j * .07).toFixed(2)}s"></i>`).join('')
+  };
+}
 function callDeco(k, C) {
   const R = crnd;
   switch (k) {
@@ -495,6 +508,7 @@ function callDeco(k, C) {
     case 'mestres': return {after: cparts(8, j => `<span class="cf-card" style="--dl:${(-j / 8 * 4.4).toFixed(2)}s"></span>`), fxb: cparts(8, j => `<i style="--x:${10 + j * 11}%;--z:${Math.round(R(24, 40))}px;--dx:${Math.round(R(-30, 30))}px;--dy:${Math.round(R(-200, -150))}px;--dl:${(j * .3).toFixed(2)}s"></i>`)};
     // O Grande Assalto: sol retrô listrado atrás, dois tacos de beisebol cruzados e cartas de pôr do sol subindo
     case 'professor': return profDeco();
+    case 'coringa': return corDeco();
     case 'assalto': return {before: ASSALTO_BG, fxf: cparts(10, j => `<i style="--x:${Math.round(R(-8, 96))}%;--dx:${Math.round(R(-60, 60))}px;--dy:${Math.round(R(-300, -200))}px;--r:${Math.round(R(-220, 220))}deg;--dl:${(j * .22).toFixed(2)}s"></i>`)};
   }
   // medalhão (skin sem família desenhada): brilhos na cor do personagem subindo
@@ -503,15 +517,18 @@ function callDeco(k, C) {
 // chamada do jogador com a classe da skin dele (Loja por classe) · bots usam a arte padrão
 const callSfx = pl => !pl.bot && pl.crew === ST.crew && pl.g === ST.g && (!pl.name || pl.name === ST.nick) ? tierSfx(pl.crew) : '';
 // fundo + shape de um jogador (lvl 1–4 escurece a cor a cada aumento)
+// paleta da chamada por família quando a cor da família sozinha não dá o fundo do Figma
+const CALL_PAL = {coringa: dk => `;--r1:${cmix('#2a0f52', 0, dk)};--r2:${cmix('#12052a', 0, dk * .7)};--r3:#07020f;--sa:#59f7c6;--sb:#1a0838`};
 function callStage(pl, lvl) {
   const f = CALL_FAM[pl.crew], k = f ? f[0] : 'medal', col = f ? f[1] : crewHex(pl.crew, pl.g), dk = [0, .08, .16, .24][Math.max(0, Math.min(3, lvl - 1))];
   const pal = `--fc:${col};--r1:${cmix(col, 0, .28 + dk)};--r2:${cmix(col, 0, .58 + dk * .7)};--r3:${cmix(col, 0, .86 + dk * .3)};--sa:${cmix(col, 255, .3)};--sb:${cmix(col, 0, .65)}`;
+  const pal2 = CALL_PAL[k] ? CALL_PAL[k](dk) : '';
   const media = !pl.crew || pl.crew === 'nenhum' ? `<img class="empty" src="${A}ui/avatar_empty.webp" alt="">` : `<video src="${A}video/call/${pl.crew}_${pl.g}${callSfx(pl)}.mp4" autoplay muted loop playsinline preload="auto" poster="${A}video/call/${pl.crew}_${pl.g}${callSfx(pl)}.webp"></video>`;
   const d = callDeco(k, col);
   // skin Lendária (DS truco-call ◇ Style=Lendária): o vídeo 9:16 do personagem ocupa a tela toda, com escurecido por aumento, degradê e brilho rosa → violeta por cima
   const sf = callSfx(pl), lend = sf === '_lendaria' ? `<div class="lv"><video src="${A}video/full/${pl.crew}_${pl.g}${sf}.mp4" autoplay muted loop playsinline preload="auto" poster="${A}video/full/${pl.crew}_${pl.g}${sf}.webp"></video></div><i class="ldk"></i><i class="lgrad"></i><i class="lglow"></i>` : '';
   const plates = k === 'feira' ? '<div class="cf-rot"><div class="cf-plate"></div><div class="cf-plate2"></div></div>' : '<div class="cf-plate"></div><div class="cf-plate2"></div>';
-  return {pal, die: f ? f[2] : '', lend, html: `<div class="cf-shape cf-${k}" id="cfShape">${d.before || ''}<div class="cf-fxb">${d.fxb || ''}</div><div class="cf-body in">${plates}<div class="cf-win">${media}</div>${d.body || ''}</div>${d.after || ''}<div class="cf-fxf">${d.fxf || ''}</div></div>`};
+  return {pal: pal + pal2, die: f ? f[2] : '', lend, html: `<div class="cf-shape cf-${k}" id="cfShape">${d.before || ''}<div class="cf-fxb">${d.fxb || ''}</div><div class="cf-body in">${plates}<div class="cf-win">${media}</div>${d.body || ''}</div>${d.after || ''}<div class="cf-fxf">${d.fxf || ''}</div></div>`};
 }
 // a palavra cabe na largura da tela (ACEITARAM! diminui) e o shape encolhe em telas baixas
 function callFit(c) {
@@ -1562,12 +1579,12 @@ ACT.leaveGo = () => {
   if (tor) { tor.l++; tExit(); go('torneios', {}, {noHist: true, reset: true}); toast(`Você saiu da partida · conta como derrota no ${tor.name}`); } else leaveGame();
 };
 const DECKS = [['estrela', 'Coringa Games']];
-DECKS.push(['assalto', 'O Grande Assalto', 'assalto'], ['professor', 'Hora da Aula', 'professor']); // verso da família (pôr do sol com tacos cruzados) · aparece para quem tem a O Grande Assalto
+DECKS.push(['coringa', 'Família Coringa', 'coringa'], ['assalto', 'O Grande Assalto', 'assalto'], ['professor', 'Hora da Aula', 'professor']); // verso da família (pôr do sol com tacos cruzados) · aparece para quem tem a O Grande Assalto
 const decksOwned = () => DECKS.filter(([k, l, need]) => !need || ST.owned[need]); // só o verso Estrela (o Tradicional vermelho saiu em 28/10, como no Figma)
 function deckBack(k, size = 'S') { const cur = ST.deck; ST.deck = k; const h = cardHTML(null, size, true); ST.deck = cur; return h; }
 function refreshBacks() { document.querySelectorAll('.card.back').forEach(el => { [...el.classList].filter(c => c.startsWith('dk-')).forEach(c => el.classList.remove(c)); if (ST.deck !== 'estrela') el.classList.add('dk-' + ST.deck); }); }
 /* ---------- customize-sheet · Personalizar (avatar · mesa · baralho) · muda na hora ---------- */
-const MESAS = [['azul', 'Azul', null], ['vermelha', 'Vermelha', null], ['bar', 'Bar', null], ['reis', 'Reis do baralho', 'reis'], ['laje', 'Resenha da Laje', 'laje'], ['portaria', 'Plantão da Portaria', 'portaria'], ['live', 'Live do Baralho', 'live'], ['assalto', 'O Grande Assalto', 'assalto'], ['professor', 'Hora da Aula', 'professor']];
+const MESAS = [['azul', 'Azul', null], ['vermelha', 'Vermelha', null], ['bar', 'Bar', null], ['reis', 'Reis do baralho', 'reis'], ['laje', 'Resenha da Laje', 'laje'], ['portaria', 'Plantão da Portaria', 'portaria'], ['live', 'Live do Baralho', 'live'], ['assalto', 'O Grande Assalto', 'assalto'], ['professor', 'Hora da Aula', 'professor'], ['coringa', 'Família Coringa', 'coringa']];
 function personalizar() {
   const tile = (on, locked, inner, label, data) => `<div role="button" tabindex="0" class="ctile ${on ? 'on' : ''} ${locked ? 'locked' : ''}" ${data}><span class="mini">${inner}${locked ? tag('Loja') : ''}</span><span class="lb">${label}</span></div>`;
   const avs = [['nenhum', 'ela', null]];
