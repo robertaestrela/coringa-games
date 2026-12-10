@@ -646,6 +646,8 @@
 /* CORRERAM e DERROTA: a menta vira vermelho (carta, cartinhas, carinhas e o fundo), sem apagar */
 .call.fam.run .cf-coringa{--cm:#ff3b4a}
 .call.fam.run .cf-shape.cf-coringa{filter:none}
+.call.fam.run .cf-coringa .cf-body.in{animation:corSink .6s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes corSink{to{transform:translateY(12px) scale(.96)}}
 .call.fam.run .cf-coringa .cf-win::after{opacity:.92}
 .call.fam .cf-shape.cf-coringa.dead .cf-fxb,.call.fam .cf-shape.cf-coringa.dead .cf-fxf{opacity:1}
 .call.fam.run:has(.cf-coringa) .cveil::before{background:radial-gradient(120% 64% at 50% 34%,#5c0d1c 0%,#2a0610 52%,#0a0204 100%);filter:none}
