@@ -480,6 +480,10 @@
 /* Sinuca: jogo 3D em tela cheia (iframe sinuca/index.html#embed) */
 .sinuca-scr{z-index:40;background:#05080c;padding-bottom:env(safe-area-inset-bottom,0px)}
 .sinuca-scr iframe{display:block;width:100%;height:100%;border:0;background:#05080c}
+/* Truco 3D: a mesa da família em tela cheia (iframe truco3d/). Enquanto a fila conta, ela baixa escondida */
+.t3-scr{z-index:40;overflow:hidden;background:#100619}
+.t3-scr iframe{display:block;width:100%;height:100%;border:0;background:#100619}
+.t3-scr.espera{right:auto;bottom:auto;opacity:0;pointer-events:none;z-index:0}
 .lobby .credit{margin:0;padding:0 16px;font:500 9px/1.4 var(--f-ui);color:var(--text-subtle);opacity:.8;text-align:center}
 
 /* ---------- diamantes (Figma Loja › 6 · Diamantes D01–D07) ---------- */
@@ -851,6 +855,32 @@ s.old::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;back
 .mm-bts{align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .mm-bts[hidden]{display:none}
 .mmq .qinfo{max-width:320px}
+/* Truco: 2D ou 3D, escolhido no carregamento (js/truco3d.js) */
+.vw{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vw-c{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 4px 12px;border:0;border-radius:16px;cursor:pointer;text-align:left;color:var(--text-default);background:var(--bg-raised);box-shadow:inset 0 0 0 1px var(--hl-subtle);transition:background .2s,box-shadow .2s,transform .12s}
+.vw-c:active{transform:scale(.98)}
+.vw-c:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.vw-c .im{display:block;aspect-ratio:5/3;border-radius:12px;overflow:hidden;background:var(--bg-default)}
+.vw-c .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.vw-c .tx{display:flex;flex-direction:column;gap:4px;padding:0 8px;min-width:0}
+.vw-c .tx b{font:700 14px/1.2 var(--f-display)}
+.vw-c .tx small{font:500 12px/1.2 var(--f-ui);color:var(--text-muted)}
+.vw-c .ck{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--text-on-light);color:var(--btn-primary-top);opacity:0;scale:.6;transition:opacity .2s,scale .2s}
+.vw-c .ck svg{width:24px;height:24px;fill:currentColor}
+.vw-c.on{background:var(--bga-secondary-16);box-shadow:inset 0 0 0 2px var(--btn-secondary-border),0 0 12px var(--glow-info)}
+.vw-c.on .im img{transform:scale(1.04)}
+.vw-c.on .ck{opacity:1;scale:1}
+.vw-c:disabled{cursor:default}.vw-c:disabled .im{filter:grayscale(1);opacity:.4}.vw-c:disabled .tx b{color:var(--text-muted)}
+.vw.pede .vw-c:not(:disabled){animation:vwPede 1.8s ease-in-out infinite}.vw.pede .vw-c+.vw-c:not(:disabled){animation-delay:.9s}
+@keyframes vwPede{0%,60%,100%{box-shadow:inset 0 0 0 1px var(--hl-subtle)}30%{box-shadow:inset 0 0 0 2px var(--btn-secondary-border)}}
+@media (prefers-reduced-motion:reduce){.vw.pede .vw-c{animation:none!important}}
+/* com a oferta "Já tem uma mesa te esperando", ou em tela baixa, os cartões viram uma linha */
+.mmq:has(.mm-card) .vw-c{flex-direction:row;align-items:center;padding:4px}
+.mmq:has(.mm-card) .vw-c .im{width:64px;flex:none}
+.mmq:has(.mm-card) .vw-c .tx{padding:0}
+.mmq:has(.mm-card) .vw-c .tx small,.mmq:has(.mm-card) .vw-c .ck{display:none}
+@media (max-height:700px){.mmq:has(.vw)>.mm-ic,.mmq:has(.mm-card):has(.vw) .mm-chips{display:none}}
+.mmq .vw-p{margin:0;font:500 14px/1.4 var(--f-ui);color:var(--text-default)}
 /* pílula da busca em segundo plano (Continuar navegando) */
 .qpill{position:absolute;left:50%;bottom:164px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:8px;height:40px;padding:4px 16px 4px 4px;border:0;border-radius:999px;cursor:pointer;
   background:var(--bga-strong-75);box-shadow:inset 0 0 0 1px var(--hl-subtle),0 8px 24px var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--text-default);font:500 12px/1 var(--f-ui);white-space:nowrap;animation:mmIn .3s both}

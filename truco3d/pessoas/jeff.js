@@ -1,0 +1,4 @@
+import palpebra from "../palpebra.js";
+export default { nome: "Jeff", extra: (raiz, cx) => palpebra(raiz, cx, { dados: "assets/pele/jeff-palpebra.json" }), refino: true, maos: { uv: "assets/maos/jeff.json" }, panos: { camisa: { cor: "assets/panos/jeff-camisa-cor.jpg", relevo: "assets/panos/jeff-camisa-relevo.jpg", metros: 1.241, forca: 1.2, fio: .8, trama: .45 }, camiseta: { relevo: "assets/panos/jeff-camiseta-relevo.jpg", metros: .6, plano: [-.3, 1.46, .6], forca: 1.1, fio: .6, trama: .28, base: [.93, .935, .95] } },
+  fios: "assets/pele/jeff-fios.json", iris: "assets/pele/jeff-iris.jpg", base: "assets/pele/jeff-", hoje: "assets/jeff-frente-hoje.gltf.json", claude: "assets/jeff-claude.gltf.json", fecha: { E: 34.25, D: 39.0 }, abre: .74, queixo: 1.445, falas: ["02-e-truco", "04-entao-e-truco", "06-e-seis", "09-nove-so", "11-entao-vem-e-doze"],
+  antes: { fios: null, iris: null, base: "assets/pele/antes/jeff-", claude: "assets/jeff-pele.gltf.json" } };

@@ -322,6 +322,10 @@ body.dk-game #board[data-g="poker"] #pkRaise{translate:0 3px}
 body.dk-sin .sinuca-scr{inset:32px;padding:24px;border-radius:24px;background:var(--bg-subtle);box-shadow:inset 0 0 0 1px var(--border-muted);align-items:center}
 body.dk-sin .sinuca-scr iframe{width:auto;height:100%;max-width:100%;aspect-ratio:9/16;border-radius:16px;box-shadow:0 0 0 1px var(--border-default)}
 @media (max-height:900px){body.dk-sin .sinuca-scr{inset:16px;padding:16px}}
+/* ↳ Truco 3D no desktop: a mesa enche o cartão largo, com o mesmo raio e a mesma borda */
+body.dk-t3 .t3-scr{inset:32px;border-radius:24px}
+body.dk-t3 .t3-scr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--border-default);pointer-events:none}
+@media (max-height:900px){body.dk-t3 .t3-scr{inset:16px}}
 
 /* ---------- Chat (Figma CI02–CI04): Enviar no chat vira balão sobre o chat da direita, sem escurecer a tela; toast do bônus no topo do centro ---------- */
 body.dk .veil:has(>.bsheet.csend){position:fixed;inset:0;z-index:150;display:block;background:none;animation:none}

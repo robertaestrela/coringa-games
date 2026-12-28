@@ -29,6 +29,7 @@ function endAllGames() {
   G = null; PF = null; BU = null; PK = null; MODE = 'truco';
   const c = $('#call'); if (c) c.remove();
   if (typeof closeSinuca === 'function') closeSinuca();
+  if (typeof closeTruco3d === 'function') closeTruco3d();
 }
 const RED = s => s === 'C' || s === 'O';
 function cardHTML(c, size, down) {
@@ -275,7 +276,7 @@ function endMatch() {
     right: teamHTML(one ? [pl(2)] : [pl(1), pl(3)], one ? OPP.n : 'Eles', one ? 'adversário' : `${OPP.n} e ${OPP2.n}`, true),
     hist: `Truco ${v}`, vs: OPP.n, delta: win ? prize - ST.stake : -ST.stake,
     againLabel: ST.training ? 'Treinar de novo' : `${win ? 'Jogar de novo' : 'Revanche'} · ${fmt(ST.stake)}`,
-    again: () => { ST.game = 'truco'; ST.variant = v; ST.trucoMode = tm; startQueue(tid); }});
+    again: () => { ST.game = 'truco'; ST.variant = v; ST.trucoMode = tm; startQueue(tid, {ver: '2d'}); }});
 }
 
 /* ---------- GAME RENDER ---------- */
@@ -1527,7 +1528,7 @@ function renderBuTags() {
 }
 
 /* ---------- MATCH NAV · Voltar · Chat · Mesa · Voz · Ajustes ---------- */
-const activeGame = () => PK ? {id: 'poker', label: `Poker · ${PK.six ? 'mesa de 6' : '1x1'}`, t: PK.tableId, players: PK.players.map(p => [p.name, p.crew, p.g]), seats: PK.players.map((_, i) => i)}
+const activeGame = () => T3.on ? t3Game() : PK ? {id: 'poker', label: `Poker · ${PK.six ? 'mesa de 6' : '1x1'}`, t: PK.tableId, players: PK.players.map(p => [p.name, p.crew, p.g]), seats: PK.players.map((_, i) => i)}
   : PF ? {id: 'cacheta', label: `${PF.rules === 'cacheta' ? 'Cacheta' : 'Pif-Paf'} · 1x1`, t: PF.tableId, players: PF.players.map(p => [p.name, p.crew, p.g]), seats: PF.players.map((_, i) => i)}
   : BU ? {id: isTr() ? 'tranca' : 'buraco', label: `${isTr() ? 'Tranca' : 'Buraco ' + BU.variant} · 2x2`, t: BU.tableId, players: BU.players.map(p => [p.name, p.crew, p.g]), seats: BU.players.map((_, i) => i), partner: 2}
   : G ? {id: 'truco', label: `Truco ${G.variant} · ${G.one ? '1x1' : '2x2'}`, t: G.tableId, players: G.players.filter(Boolean).map(p => [p.name, p.crew, p.g]), seats: [0, 1, 2, 3].filter(p => G.players[p]), partner: G.one ? null : 2} : null;
@@ -1567,6 +1568,7 @@ function botChatReply() {
 }
 // balão de mensagem sobre o avatar (some sozinho em 3 s, corta em 2 linhas)
 function chatBubble(seat, text, name, box) {
+  if (T3.on) { t3Say(seat, text, name); return; } // na mesa 3D a fala aparece dentro do jogo
   box = box || $('#scr-game'); if (!box || $('#scr-game').hidden) return;
   const old = box.querySelector(`.cbub[data-seat="${seat}"]`); if (old) old.remove();
   const el = document.createElement('div'); el.className = 'cbub'; el.dataset.seat = seat;
@@ -1624,7 +1626,7 @@ $('#mnav').addEventListener('click', e => {
 ACT.leaveAsk = () => { closeSheet(); setTimeout(leaveSheet, 200); };
 function leaveSheet() {
   const a = activeGame(); if (!a) return;
-  const duo = (G && !G.one) || BU;
+  const duo = (G && !G.one) || BU || (T3.on && ST.trucoMode === '2x2');
   openSheet(`${sheetHead(GAME_ICON[a.id], 'Sair da partida?', ST.training ? 'É só treino · nada é perdido.' : ST.tourney ? 'Se sair agora, a partida conta como derrota no torneio.' : duo ? 'Se sair agora, sua dupla perde a partida e você perde a entrada.' : 'Se sair agora, você perde a partida e a entrada.', false)}
     <div class="row" style="display:flex;gap:12px">${btn('Sair', 'sec', 'm m44', 'data-a="leaveGo"', 'fill')}${btn('Continuar jogando', 'pri', 'm m44', 'data-a="closeSheet"', 'fill')}</div>`, {cls: 'g16'});
 }

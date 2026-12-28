@@ -264,7 +264,7 @@ SCREENS.history = {cls: 'prof', render: () => {
 // card do jogador (Figma M06 · PI08): capa com o vídeo da skin (todo mundo tem: quem não tem usa a gratuita, Zapinho),
 // avatar sem moldura com o nível sobreposto à capa, @, "membro desde" e Adicionar amigo | Desafiar
 function playerCard(nick) {
-  const p = PEOPLE.find(x => x[0] === nick) || [nick, 'comandante', 'ele'];
+  const p = PEOPLE.find(x => x[0] === nick) || (T3.on && t3Game().players.find(x => x[0] === nick)) || [nick, 'comandante', 'ele'];
   const [c, g] = p[1] && p[1] !== 'nenhum' ? [p[1], p[2]] : ['laje', 'ele'];
   openSheet(`<div class="pcv"><div class="cap"><video src="${stageVid(c, g, null)}" autoplay muted loop playsinline preload="auto" poster="${stagePoster(c, g, null)}"></video><button class="xbtn" data-a="closeSheet" aria-label="Fechar">${svg('i-x')}</button></div>
     <div class="who">${pav(c, g, 'iniciante-18', 'xl', true)}<div class="id"><h3>@${esc(p[0])}</h3><span>membro desde mar 2026</span></div></div>
@@ -272,7 +272,7 @@ function playerCard(nick) {
 }
 Object.assign(ACT, {
   playerCard: n => playerCard(n),
-  challenge: n => { closeSheet(); go('lobby'); toast(`Escolha a mesa e chame @${n} no chat`); }
+  challenge: n => { closeSheet(); if (T3.on) { gtoast(`${n} já está na sua mesa`); return; } go('lobby'); toast(`Escolha a mesa e chame @${n} no chat`); }
 });
 
 /* ======================================================================

@@ -6,7 +6,7 @@ Protótipo mobile do **Coringa Games** (redesign *Apple Gamer Style*), fiel ao F
 
 | Jogo | Modos |
 | --- | --- |
-| Truco | Paulista e Mineiro · 1x1 e 2x2 |
+| Truco | Paulista e Mineiro · 1x1 e 2x2 · em 2D ou 3D, escolhido no carregamento |
 | Cacheta | Pif-Paf e Cacheta · 1x1 (Cachetão em breve) |
 | Buraco | Aberto e Fechado · 2x2 |
 | Tranca | Clássica · 2x2 |
@@ -37,9 +37,9 @@ python3 -m http.server 8000
 
 e acesse http://localhost:8000. No celular, use o link do GitHub Pages.
 
-Atalhos de teste na URL: `?home` pula o cadastro · `&skin=gamer_ela` já entra com um personagem · `&go=loja` abre uma tela · `&game=sinuca` escolhe o jogo do lobby · `&play=truco:Mineiro:2x2` abre uma partida · `&desk=1` / `&desk=0` forçam ou desligam o layout desktop.
+Atalhos de teste na URL: `?home` pula o cadastro · `&skin=gamer_ela` já entra com um personagem · `&go=loja` abre uma tela · `&game=sinuca` escolhe o jogo do lobby · `&play=truco:Mineiro:2x2` abre uma partida (com `:3d` ou `:2d` no fim, já abre nessa versão) · `&desk=1` / `&desk=0` forçam ou desligam o layout desktop.
 
-A Sinuca usa Three.js (carregado do jsDelivr), então precisa de internet.
+A Sinuca e o Truco 3D usam Three.js (carregado do jsDelivr), então precisam de internet.
 
 ## Estrutura
 
@@ -60,12 +60,16 @@ js/torneios.js    Torneios: lista, sheet do torneio, inscrição, aviso de iníc
 js/sala.js        Criar sala: sheet de criação, compartilhar, convidar amigos, sala de espera, convite pelo link e senha
 js/games.js       motores dos jogos e bots
 js/sinuca.js      abre a Sinuca (mesa 3D) e recebe o resultado dela
+js/truco3d.js     escolha Truco 2D ou 3D no carregamento e a ligação com a mesa 3D
 js/desk.js        desktop: liga o layout largo e pinta header, menu e chat ao vivo
 sinuca/           Sinuca Bola 8: mesa 3D, física e bot (página própria, aberta num iframe)
+truco3d/          Truco 3D: Tainá (a pessoa), Coringa (dupla), Jeff e Lúcia, na Arena Coringa (página própria, aberta num iframe)
 assets/           ícones 3D, fotos e vídeos dos personagens, mesas, artes da Loja
 ```
 
 **Sinuca:** a fila e o resultado são do app. A mesa roda em `sinuca/index.html#embed=<aposta>&nick=&crew=&g=&opp=&mesa=&q=0` e avisa o app por `postMessage` (`{source: 'sinuca', type: 'result', win, prize, reason}` ao terminar, `{source: 'sinuca', type: 'exit', forfeit}` ao sair). Batalhas de Sinuca usam a mesma mesa, rodada a rodada.
+
+**Truco 3D:** na fila do Truco (mesa, Partida Rápida, treino e torneio) e na entrada da sala aparecem os cartões Truco 2D e Truco 3D; a contagem só começa depois da escolha. No 3D a pessoa é a Tainá, com o Coringa de dupla, contra Jeff e Lúcia (no 1x1, contra o Jeff). A mesa começa a baixar quando a pessoa escolhe (cerca de 18 MB na primeira vez) e avisa o app por `postMessage` (`{source: 'truco3d', type: 'result' | 'sair' | 'chat' | 'mesa' | 'voz', placar}`); saldo, chat, mesa, saída e resultado são do app. A pasta `truco3d/` é gerada (`App/truco3d/claude-jogo/scripts/marca/coringa.py`): não editar à mão.
 
 **Adicionar um jogo:** registre `GAME_START.<id> = start<Jogo>` num script próprio, inclua o script no `index.html` e tire `soon: true` do jogo em `GAMES` (`js/core.js`).
 

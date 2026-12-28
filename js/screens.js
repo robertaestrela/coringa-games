@@ -272,6 +272,7 @@ function queueHide() { const v = $('#sheet #veil'); if (!v || !v.querySelector('
 function queueShow() { const v = $('#qHold .veil'); Q.hidden = false; if (v) { v.id = 'veil'; $('#sheet').innerHTML = ''; $('#sheet').appendChild(v); } qPill(); }
 async function startQueue(tableId, opts = {}) {
   queueStop(); const tok = ++QTOK; queueAbort = false; ST.room = null;
+  const truco = ST.game === 'truco'; T3.pick = truco && opts.ver || null; T3.espera = null; if (T3.pick !== '3d') t3Drop(); // Truco: 2D ou 3D (js/truco3d.js)
   const dead = () => queueAbort || tok !== QTOK;
   const training = tableId === 'Treino';
   ST.training = training; if (training) ST.trainSaldo = ST.saldo;
@@ -287,10 +288,11 @@ async function startQueue(tableId, opts = {}) {
     <span class="mm-ic">${ic('search')}</span>
     <div class="mm-tt"><b id="qTitle">${title}</b><span class="mm-tm" id="qTime">0:00</span><small id="qSub">${saldo}</small></div>
     <div class="mm-chips">${chips}</div>
-    <div class="mm-body" id="qBody"><p class="qinfo">${opts.info || queueRules()}</p></div>
+    ${truco ? t3Cards() : ''}
+    <div class="mm-body" id="qBody"><p class="qinfo" ${opts.info ? 'data-fixo="1"' : ''}>${opts.info || (truco ? t3Info() : queueRules())}</p></div>
     <div class="mm-bts" id="qBts">${solo ? '' : btn('Continuar navegando', 'sec', 'l', 'data-a="queueHide"', 'wide')}${btn('Cancelar busca', 'danger', 'l', 'data-a="queueCancel"', 'wide')}</div>
   </div>`, {dismiss: false, cls: 'mm'});
-  Q.tick = setInterval(qTick, 1000);
+  Q.tick = setInterval(qTick, 1000); if (T3.pick === '3d') t3Load();
   const fast = window.QA_FAST;
   if (kind === 'rapida' && !FILA.hold && !opts.noAlt) setTimeout(() => { if (!dead() && Q.phase === 'busca') mmOffer(); }, fast ? 100 : 1400);
   await wait(opts.search != null ? opts.search : fast ? 400 : kind === 'rapida' ? rnd(5000, 7000) : kind === 'mesa' ? rnd(900, 1600) : rnd(500, 900));
@@ -301,15 +303,21 @@ async function startQueue(tableId, opts = {}) {
   $('#qSub').textContent = training || ST.tourney ? matchLabel() : `${matchLabel()} · mesa ${tableId}`;
   const tm = $('#qTime'); tm.textContent = ''; tm.classList.add('cnt');
   const nb = $('#qBts [data-a="queueHide"]'); if (nb) nb.remove();
-  $('#qBody').innerHTML = `<div class="qslots" id="qSlots" style="grid-template-columns:repeat(${Math.min(people.length, 4)},minmax(0,1fr))">${people.map((p, i) => `<div class="qslot ${i === 0 ? 'filled' : ''}" data-i="${i}">${i === 0 ? hex(p[1], p[2], 'm', 0, true, {add: false}) + `<b>${esc(p[0])}</b>` : '<span class="spin"></span>vaga'}</div>`).join('')}</div>`;
-  for (let i = 1; i < people.length; i++) {
-    await wait(opts.filled ? 60 : rnd(300, 600)); if (dead()) return;
+  if (truco && !T3.pick) { $('#qBody').innerHTML = '<p class="vw-p">Escolha como quer jogar para entrar na mesa</p>'; await t3Wait(); if (dead()) return; }
+  // no Truco dá para trocar de 2D para 3D até o fim da contagem: os lugares e a contagem recomeçam
+  for (let ver, first = true; first || (truco && T3.pick !== ver); first = false) {
+  ver = T3.pick; const who = truco ? t3Slots(people) : people, troca = () => truco && T3.pick !== ver;
+  tm.textContent = '';
+  $('#qBody').innerHTML = `<div class="qslots" id="qSlots" style="grid-template-columns:repeat(${Math.min(who.length, 4)},minmax(0,1fr))">${who.map((p, i) => `<div class="qslot ${i === 0 ? 'filled' : ''}" data-i="${i}">${i === 0 ? hex(p[1], p[2], 'm', 0, true, {add: false}) + `<b>${esc(p[0])}</b>` : '<span class="spin"></span>vaga'}</div>`).join('')}</div>`;
+  for (let i = 1; i < who.length; i++) {
+    await wait(opts.filled || !first ? 60 : rnd(300, 600)); if (dead()) return; if (troca()) break;
     const s = $(`#qSlots [data-i="${i}"]`); if (!s) return;
-    s.classList.add('filled'); s.innerHTML = hex(people[i][1], people[i][2], 'm', 0, true) + `<b>${esc(people[i][0])}</b>`;
+    s.classList.add('filled'); s.innerHTML = hex(who[i][1], who[i][2], 'm', 0, true) + `<b>${esc(who[i][0])}</b>`;
   }
-  if (dead()) return;
+  if (dead()) return; if (troca()) continue;
   $('#qBts').hidden = true;
-  for (const n of [3, 2, 1]) { tm.textContent = n; await wait(600); if (dead()) return; }
+  for (const n of [3, 2, 1]) { tm.textContent = n; await wait(600); if (dead()) return; if (troca()) break; }
+  }
   queueStop(); $('#sheet').innerHTML = '';
   launchGame(tableId);
 }
@@ -342,9 +350,9 @@ function mmOffer() {
 }
 Object.assign(ACT, {
   queueHide, queueShow,
-  mmSit: () => { const t = Q.alt; if (!t) return; ST.stake = t.val; startQueue(t.id, {kind: 'mesa', search: 300, filled: true}); }
+  mmSit: () => { const t = Q.alt; if (!t) return; ST.stake = t.val; startQueue(t.id, {kind: 'mesa', search: 300, filled: true, ver: T3.pick}); }
 });
-ACT.queueCancel = () => { queueAbort = true; const hid = Q.hidden; queueStop(); filaRelease(); if (!hid) closeSheet(); if (ST.tourney) tExit(); else if (CUR === 'lobby') rerender(); };
+ACT.queueCancel = () => { queueAbort = true; T3.pick = null; T3.espera = null; t3Drop(); const hid = Q.hidden; queueStop(); filaRelease(); if (!hid) closeSheet(); if (ST.tourney) tExit(); else if (CUR === 'lobby') rerender(); };
 
 /* ======================================================================
    RESULTADO POR FAMÍLIA (DS match-result ◇ Style=Família) · igual para todos os jogos
@@ -368,7 +376,8 @@ function showResult(r) {
   if (r.win && !r.training) bumpReward();
   const kind = r.win ? 'vit' : r.tie ? 'emp' : 'der';
   const title = r.title || (r.win ? 'Vitória' : r.tie ? 'Empate' : 'Derrota'), word = title.toUpperCase();
-  const st = callStage({crew: ST.crew, g: ST.g}, 1), col = (CALL_FAM[ST.crew] || [0, crewHex(ST.crew, ST.g)])[1];
+  const eu = r.me || {crew: ST.crew, g: ST.g}; // no Truco 3D a pessoa é a Tainá
+  const st = callStage(eu, 1), col = (CALL_FAM[eu.crew] || [0, crewHex(eu.crew, eu.g)])[1];
   // skin Lendária no desktop largo (Figma TRI12L): o vídeo inteiro no card, fundo violeta e confete rosa, violeta e dourado
   const K = st.lend && st.lcard && document.body.classList.contains('dk-game'), cc = K ? ['#FF4FA3', '#ffc841', '#fff', '#8E5CFF'] : [col, '#ffc841', '#fff', col];
   const conf = r.win ? `<div class="rconf">${cparts(34, k => `<i style="--x:${Math.round(crnd(0, 100))}%;--c:${cc[k % 4]};--dx:${Math.round(crnd(-60, 60))}px;--r:${Math.round(crnd(240, 900))}deg;--du:${crnd(2.2, 3.4).toFixed(2)}s;--dl:${(.45 + (k % 17) * .09).toFixed(2)}s"></i>`)}</div>` : '';

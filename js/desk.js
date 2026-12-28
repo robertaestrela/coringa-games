@@ -31,12 +31,14 @@ function dkApply() {
 const dkGame = () => DK.on && !$('#scr-game').hidden;
 // a Sinuca (Figma DSTB01) também ganha o cartão largo: o jogo 3D fica numa coluna 9:16 no meio dele
 const dkSin = () => DK.on && !!$('#sinucaWrap');
+// o Truco 3D enche o cartão largo inteiro (a mesa é deitada no computador)
+const dkT3 = () => DK.on && T3.on;
 // telas largas sem partida: Menu inicial, Salas, Loja (vitrine e família · Figma DCL01/DCL02) e Missões (DMS01)
 const dkWideScr = () => CUR === 'jogos' || CUR === 'lobby' || CUR === 'loja' || CUR === 'missoes' || CUR === 'torneios' || CUR === 'ranking' || CUR === 'rankGame' || CUR === 'profile' || CUR === 'history' || CUR === 'inventario' || CUR === 'settings' || (CUR === 'picker' && famOn(PICK.pack));
-const dkWide = () => DK.on && (dkGame() || dkSin() || (dkWideScr() && $('#scr-game').hidden && !$('#sinucaWrap')));
+const dkWide = () => DK.on && (dkGame() || dkSin() || dkT3() || (dkWideScr() && $('#scr-game').hidden && !$('#sinucaWrap')));
 function dkFit() {
   const a = $('.stage-wrap'), ph = $('#phone');
-  const w = dkWide(); document.body.classList.toggle('dk-wide', w); document.body.classList.toggle('dk-game', dkGame()); document.body.classList.toggle('dk-sin', dkSin()); document.body.classList.toggle('dk-nochat', w && CUR === 'settings' && !dkGame() && !dkSin()); // Ajustes: página larga sem o chat (Figma AJI01)
+  const w = dkWide(); document.body.classList.toggle('dk-wide', w); document.body.classList.toggle('dk-game', dkGame()); document.body.classList.toggle('dk-sin', dkSin()); document.body.classList.toggle('dk-t3', dkT3()); document.body.classList.toggle('dk-nochat', w && CUR === 'settings' && !dkGame() && !dkSin() && !dkT3()); // Ajustes: página larga sem o chat (Figma AJI01)
   if (w) { ph.style.transform = 'none'; return; }
   // no máximo 456×812 (coluna do Figma em 1920×1080); diminui em telas menores
   const s = Math.min(812 / DK_H, (a.clientHeight - 48) / DK_H, (a.clientWidth - 48) / DK_W);
@@ -352,7 +354,7 @@ function paintDesk() {
   dkFit();
 }
 function dkBusy() {
-  const busy = !$('#scr-game').hidden || !!$('#sinucaWrap') || CUR === 'sala' || !!$('#sheet .mmq') || !!$('#overlay .call.res');
+  const busy = !$('#scr-game').hidden || !!$('#sinucaWrap') || T3.on || CUR === 'sala' || !!$('#sheet .mmq') || !!$('#overlay .call.res');
   if (busy !== DK.busy) { DK.busy = busy; document.body.classList.toggle('dk-busy', busy); }
 }
 // partida, fila e resultado abrem e fecham sem passar pelo go(): observa o app para travar/soltar o menu e trocar o chat

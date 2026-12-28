@@ -227,7 +227,7 @@ Object.assign(ACT, {
 });
 
 /* ---------- relógio: contagem, aviso de 5 min, início, pontos dos bots e fim com prêmio ---------- */
-const tFree = () => $('#scr-game').hidden && !$('#sinucaWrap') && !$('#veil') && !$('#overlay').innerHTML && ST.onboarded && !/^ob/.test(CUR || '');
+const tFree = () => $('#scr-game').hidden && !$('#sinucaWrap') && !T3.on && !$('#veil') && !$('#overlay').innerHTML && ST.onboarded && !/^ob/.test(CUR || '');
 setInterval(() => {
   const n = tNow(); let changed = false, scored = false;
   TOURNEYS.forEach(t => {

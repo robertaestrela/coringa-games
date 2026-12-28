@@ -21,7 +21,7 @@ else if (QS.has('home') || QS.has('go') || QS.has('resume')) {
   if (QS.has('own')) PACK_ORDER.forEach(p => { ST.owned[p] = true; });
   const gq = QS.get('game'); if (gq && gameById(gq)) { ST.game = gq; ST.variant = defVariant(gameById(gq)); }
   const scr = QS.get('go'); go(scr && SCREENS[scr] ? scr : hasSkin() ? 'jogos' : 'lobby', scr === 'pacote' ? {id: QS.get('id') || LOJA_HERO} : scr === 'rankGame' ? {game: QS.get('id') || 'truco'} : {}, {noHist: true, reset: true});
-  const pl = QS.get('play'); if (pl) { const [g, v, m] = pl.split(':'); Object.assign(ST, {game: g, variant: v || defVariant(gameById(g))}); if (m) ST.trucoMode = m; launchGame(game().pfx + '104'); }
+  const pl = QS.get('play'); if (pl) { const [g, v, m, ver] = pl.split(':'); /* ?play=truco:Mineiro:2x2:3d abre direto no 3D */ Object.assign(ST, {game: g, variant: v || defVariant(gameById(g))}); if (m) ST.trucoMode = m; if (ver) T3.pick = ver; setTimeout(() => launchGame(game().pfx + '104'), 0); } // depois do fit(): no computador ele repinta a tela
   const act = QS.get('act'); if (act) { const [k, ...r] = act.split(':'); setTimeout(() => ACT[k] && ACT[k](r.join(':')), 50); }
   if (INV) setTimeout(salaOpenInvite, 300);
 } else if (INV && !INV.bad) go('convite', {}, {noHist: true, reset: true}); // sem login: primeiro o convite da sala
